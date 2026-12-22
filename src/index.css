@@ -1,1 +1,132 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource/shippori-mincho/latin-500.css';
+
+/* One landscape, two times of day. index.html sets data-theme from the clock. */
+@theme {
+  --color-paper: #f3f3f0;
+  --color-ink: #17181c;
+  --color-muted: #505157;
+  --color-rule: #b8443b;
+
+  --font-sans: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+}
+
+/* Beside the text on wide screens, below it everywhere else. */
+@custom-variant wide {
+  @media (min-width: 1100px) and (min-aspect-ratio: 5/4) {
+    @slot;
+  }
+}
+
+/* Typed colours can animate, so the whole page changes in one move. */
+@property --color-paper {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f3f3f0;
+}
+@property --color-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #17181c;
+}
+@property --color-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #505157;
+}
+@property --color-rule {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b8443b;
+}
+
+@layer base {
+  html {
+    --dusk: 2.5s ease-in-out;
+    color-scheme: light;
+    background-color: var(--color-paper);
+    transition:
+      --color-paper var(--dusk),
+      --color-ink var(--dusk),
+      --color-muted var(--dusk),
+      --color-rule var(--dusk);
+  }
+
+  html[data-theme='dark'] {
+    --color-paper: #1b2338;
+    --color-ink: #eceee9;
+    --color-muted: #a9b5ca;
+    --color-rule: #6c7c9c;
+    color-scheme: dark;
+  }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The day lies under the night; the night fades in and out. */
+  body::before,
+  body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('./assets/day-tall.webp') 50% 100% / max(100%, 1100px) auto no-repeat;
+
+    @variant wide {
+      background: url('./assets/day-wide.webp') 78% 50% / cover no-repeat;
+    }
+  }
+
+  body::after {
+    background-color: #1b2338;
+    background-image: url('./assets/night-tall.webp');
+    opacity: 0;
+    transition: opacity var(--dusk);
+
+    @variant wide {
+      background-image: url('./assets/night-wide.webp');
+    }
+  }
+
+  [data-theme='dark'] body::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      --dusk: 0s;
+    }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.2vw, 2.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}

@@ -2,9 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/fav.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ali Riza Altiparmak</title>
+    <title>Ali Rıza Altıparmak</title>
+    <meta
+      name="description"
+      content="Software engineer. I decide what to build and what to leave out, direct the AI that builds it, and own the result."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <script>
+      // Light from 07:00 to 19:00 on the visitor's clock, dark otherwise. Runs before the first paint.
+      const setTheme = () => {
+        const hour = new Date().getHours()
+        document.documentElement.dataset.theme = hour >= 7 && hour < 19 ? 'light' : 'dark'
+      }
+      setTheme()
+      setInterval(setTheme, 60_000)
+    </script>
   </head>
   <body>
     <div id="root"></div>
