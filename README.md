@@ -16,7 +16,8 @@ pnpm typecheck
 
 ```
 src/data/site.ts      name, role, bio, and contact links
-src/components/       shared page layout
-src/pages/            home and not-found pages
+src/data/harness.ts   text and links of the /harness page
+src/components/       shared page layout and the terminal drawing
+src/pages/            home, harness and not-found pages
 src/routes.tsx        route table
 ```

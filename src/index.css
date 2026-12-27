@@ -1,11 +1,12 @@
 @import 'tailwindcss';
 @import '@fontsource/shippori-mincho/latin-500.css';
+@import '@fontsource/shippori-mincho/latin-600.css';
 
 /* One landscape, two times of day. index.html sets data-theme from the clock. */
 @theme {
   --color-paper: #f3f3f0;
   --color-ink: #17181c;
-  --color-muted: #505157;
+  --color-muted: #434449;
   --color-rule: #b8443b;
 
   --font-sans: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
@@ -32,7 +33,7 @@
 @property --color-muted {
   syntax: '<color>';
   inherits: true;
-  initial-value: #505157;
+  initial-value: #434449;
 }
 @property --color-rule {
   syntax: '<color>';
@@ -55,9 +56,15 @@
   html[data-theme='dark'] {
     --color-paper: #1b2338;
     --color-ink: #eceee9;
-    --color-muted: #a9b5ca;
+    --color-muted: #c0cadb;
     --color-rule: #6c7c9c;
     color-scheme: dark;
+  }
+
+  /* A plain page has no landscape. */
+  body:has([data-plain])::before,
+  body:has([data-plain])::after {
+    display: none;
   }
 
   body {
@@ -65,9 +72,13 @@
     isolation: isolate;
     color: var(--color-ink);
     font-size: 1.125rem;
-    font-weight: 500;
-    line-height: 1.75;
+    font-weight: 600;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+
+    @variant wide {
+      font-size: 1.1875rem;
+    }
   }
 
   /* The day lies under the night; the night fades in and out. */
@@ -80,7 +91,10 @@
     background: url('./assets/day-tall.webp') 50% 100% / max(100%, 1100px) auto no-repeat;
 
     @variant wide {
-      background: url('./assets/day-wide.webp') 78% 50% / cover no-repeat;
+      /* Mist on the left keeps the mountains out from under the text. */
+      background:
+        linear-gradient(90deg, #f3f3f0 34%, transparent 56%),
+        url('./assets/day-wide.webp') 78% 50% / cover no-repeat;
     }
   }
 
@@ -91,7 +105,8 @@
     transition: opacity var(--dusk);
 
     @variant wide {
-      background-image: url('./assets/night-wide.webp');
+      background-image:
+        linear-gradient(90deg, #1b2338 34%, transparent 56%), url('./assets/night-wide.webp');
     }
   }
 
@@ -106,6 +121,7 @@
   }
 
   h1 {
+    font-weight: 500;
     font-size: clamp(2rem, 3.2vw, 2.625rem);
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -114,7 +130,7 @@
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 2.25rem;
     text-decoration: underline;
     text-decoration-color: var(--color-rule);
     text-decoration-thickness: 1px;
