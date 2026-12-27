@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { notes } from '@/data/notes'
 import { projects } from '@/data/projects'
 import { site } from '@/data/site'
 
@@ -38,6 +39,14 @@ export function Home() {
           ))}
         </ul>
       </section>
+
+      {notes.length > 0 && (
+        <section>
+          <h2 className="sr-only">Notes</h2>
+          <Link to="/notes">Notes</Link>
+          <p className="text-pretty text-muted">{notes[0].title}</p>
+        </section>
+      )}
 
       <p className="text-pretty">{site.offscreen}</p>
 

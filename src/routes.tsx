@@ -3,8 +3,10 @@ import { Layout } from '@/components/Layout'
 import { Harness } from '@/pages/Harness'
 import { Home } from '@/pages/Home'
 import { NotFound } from '@/pages/NotFound'
+import { Notes } from '@/pages/Notes'
 
 export const routes: RouteObject[] = [
+  { path: '/notes/:slug?', element: <Notes /> },
   {
     path: '/harness',
     element: <Layout plain />,
