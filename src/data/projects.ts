@@ -8,7 +8,7 @@ export const projects: Project[] = [
   {
     name: 'Claude Harness',
     note: 'Skills and rules my AI agents follow',
-    url: 'https://github.com/araltiparmak/claude-harness',
+    url: '/harness',
   },
   {
     name: 'Deutsch lernen',

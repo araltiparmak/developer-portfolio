@@ -1,11 +1,12 @@
 @import 'tailwindcss';
 @import '@fontsource/shippori-mincho/latin-500.css';
+@import '@fontsource/shippori-mincho/latin-600.css';
 
 /* One landscape, two times of day. index.html sets data-theme from the clock. */
 @theme {
   --color-paper: #f3f3f0;
   --color-ink: #17181c;
-  --color-muted: #505157;
+  --color-muted: #434449;
   --color-rule: #b8443b;
 
   --font-sans: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
@@ -32,7 +33,7 @@
 @property --color-muted {
   syntax: '<color>';
   inherits: true;
-  initial-value: #505157;
+  initial-value: #434449;
 }
 @property --color-rule {
   syntax: '<color>';
@@ -55,9 +56,15 @@
   html[data-theme='dark'] {
     --color-paper: #1b2338;
     --color-ink: #eceee9;
-    --color-muted: #a9b5ca;
+    --color-muted: #c0cadb;
     --color-rule: #6c7c9c;
     color-scheme: dark;
+  }
+
+  /* A plain page has no landscape. */
+  body:has([data-plain])::before,
+  body:has([data-plain])::after {
+    display: none;
   }
 
   body {
@@ -65,9 +72,13 @@
     isolation: isolate;
     color: var(--color-ink);
     font-size: 1.125rem;
-    font-weight: 500;
-    line-height: 1.75;
+    font-weight: 600;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+
+    @variant wide {
+      font-size: 1.1875rem;
+    }
   }
 
   /* The day lies under the night; the night fades in and out. */
@@ -80,7 +91,10 @@
     background: url('./assets/day-tall.webp') 50% 100% / max(100%, 1100px) auto no-repeat;
 
     @variant wide {
-      background: url('./assets/day-wide.webp') 78% 50% / cover no-repeat;
+      /* Mist on the left keeps the mountains out from under the text. */
+      background:
+        linear-gradient(90deg, #f3f3f0 34%, transparent 56%),
+        url('./assets/day-wide.webp') 78% 50% / cover no-repeat;
     }
   }
 
@@ -91,7 +105,8 @@
     transition: opacity var(--dusk);
 
     @variant wide {
-      background-image: url('./assets/night-wide.webp');
+      background-image:
+        linear-gradient(90deg, #1b2338 34%, transparent 56%), url('./assets/night-wide.webp');
     }
   }
 
@@ -106,6 +121,7 @@
   }
 
   h1 {
+    font-weight: 500;
     font-size: clamp(2rem, 3.2vw, 2.625rem);
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -114,7 +130,7 @@
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 2.25rem;
     text-decoration: underline;
     text-decoration-color: var(--color-rule);
     text-decoration-thickness: 1px;
@@ -128,5 +144,185 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 4px;
+  }
+}
+
+/* The notes page: one paragraph, and the landscape lies where the reading ends. */
+@layer components {
+  body:has([data-notes])::before,
+  body:has([data-notes])::after {
+    background-position: 50% 100%;
+    background-size: max(100%, 1100px) auto;
+    background-repeat: no-repeat;
+  }
+
+  body:has([data-notes])::before {
+    background-image: url('./assets/day-tall.webp');
+  }
+
+  body:has([data-notes])::after {
+    background-image: url('./assets/night-tall.webp');
+  }
+
+  [data-notes] {
+    min-height: 100svh;
+    padding-bottom: max(560px, 40vw);
+  }
+
+  .passage {
+    margin-top: clamp(1.5rem, 5vh, 3.5rem);
+    font-size: clamp(1.625rem, 1rem + 2.4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+  }
+
+  .passage > h1 {
+    display: inline;
+    font-size: inherit;
+    color: var(--color-rule);
+  }
+
+  /* The underlines rule the page like a notebook. */
+  .passage > a {
+    display: inline;
+    scroll-margin-top: 1.5rem;
+    text-underline-offset: 0.2em;
+    transition: color 0.3s;
+  }
+
+  .passage[data-reading] > a[aria-expanded='false'] {
+    color: color-mix(in oklab, var(--color-ink) 62%, var(--color-paper));
+  }
+
+  .passage > a:is(:hover, :focus-visible) {
+    color: var(--color-ink);
+  }
+
+  .unfold {
+    display: grid;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: 0;
+    animation: unfold 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .unfold > article {
+    display: grid;
+    gap: 1rem 2rem;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 4px;
+
+    @media (min-width: 56rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
+  }
+
+  .unfold ul.text-muted {
+    padding-top: 1.75rem;
+
+    @media (max-width: 55.99rem) {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.25rem;
+      padding-top: 1rem;
+    }
+  }
+
+  .prose {
+    max-width: 38rem;
+    padding-block: 1.75rem 2.75rem;
+
+    @media (max-width: 55.99rem) {
+      padding-top: 0;
+    }
+
+    > * + * {
+      margin-top: 1em;
+    }
+
+    :is(h2, h3) {
+      margin-top: 1.6em;
+      color: var(--color-muted);
+
+      + * {
+        margin-top: 0.25em;
+      }
+    }
+
+    a {
+      display: inline;
+      text-underline-offset: 0.25em;
+    }
+
+    ol {
+      list-style: decimal;
+      padding-left: 1.5rem;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+    }
+
+    li + li {
+      margin-top: 0.25rem;
+    }
+
+    li::marker {
+      color: var(--color-muted);
+    }
+
+    /* The hint. */
+    blockquote {
+      margin-block: 1.6em;
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--color-muted);
+      border-radius: 0.5rem;
+      line-height: 1.5;
+    }
+
+    pre code {
+      overflow-wrap: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .unfold {
+      animation: none;
+    }
+
+    .passage > a {
+      transition: none;
+    }
+  }
+}
+
+@keyframes unfold {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
 }
